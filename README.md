@@ -67,6 +67,11 @@ Without Git: `npm i -g vercel`, then run `vercel --prod` in this folder.
 1. Import the GitHub repository at https://app.netlify.com/start. `netlify.toml` already sets the build command and the `dist` folder.
 2. Or drag and drop: run `npm run build`, then drop the `dist/` folder onto https://app.netlify.com/drop.
 
+### Live site
+
+Production: https://youssef-hassan-ai.vercel.app (Vercel project `youssef-hassan`, deploys automatically on every push to `main`).
+`SITE_URL` is set in `.env.production`. Change it there if the domain changes.
+
 ### After the first deploy: set the canonical URL
 
 Social previews on LinkedIn need an absolute image URL, so set your final address once you know it:
