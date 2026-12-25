@@ -72,10 +72,27 @@ export const metrics: Metric[] = [
 export const about = {
   lead:
     'I build machine learning systems for messy, real-world data, with most of my work in natural language and in finding the rare event hidden in normal traffic.',
-  paragraphs: [
-    'I am a third-year Computational Science student on the Data Science & Artificial Intelligence track at Zewail City University of Science and Technology. Since September 2024 I have also worked as a freelance data scientist, taking client datasets from raw extraction through cleaning, feature engineering and modelling to documented, reproducible notebooks.',
-    'My project work centres on network intrusion detection and anomaly detection: gradient-boosted ensembles on CICIDS2017 traffic, a neural network on NSL-KDD, and an Isolation Forest pipeline running against live sensor readings on a Raspberry Pi. On the language side I have built sentiment classifiers with BERT, spaCy and NLTK.',
-    'I am looking for a remote internship in Data Science, Machine Learning or AI Engineering, where I can work on production problems alongside experienced engineers.',
+  facts: [
+    {
+      label: 'Studying',
+      text: 'Third-year Computational Science student, Data Science & Artificial Intelligence track, Zewail City University of Science and Technology.',
+    },
+    {
+      label: 'Freelance',
+      text: 'Data scientist since September 2024: taking client datasets from raw extraction through cleaning, feature engineering and modelling to documented, reproducible notebooks.',
+    },
+    {
+      label: 'Security & anomaly detection',
+      text: 'Gradient-boosted ensembles on CICIDS2017 traffic, a neural network on NSL-KDD, and an Isolation Forest pipeline on live Raspberry Pi sensor readings.',
+    },
+    {
+      label: 'NLP',
+      text: 'Sentiment classifiers built with BERT, spaCy and NLTK.',
+    },
+    {
+      label: 'Looking for',
+      text: 'A remote internship in Data Science, Machine Learning or AI Engineering, working on production problems alongside experienced engineers.',
+    },
   ],
   focus: [
     'Machine learning',

@@ -18,13 +18,20 @@ export function About() {
             {about.lead}
           </motion.p>
 
-          <motion.div {...inView} variants={stagger(0.1)} className="text-muted-strong mx-auto mt-12 max-w-[66ch] space-y-6">
-            {about.paragraphs.map((p) => (
-              <motion.p key={p.slice(0, 24)} variants={reveal}>
-                {p}
-              </motion.p>
-            ))}
-            <motion.div variants={reveal} className="pt-6 text-center">
+          <motion.div {...inView} variants={stagger(0.08)} className="measure mt-12">
+            <dl className="border-b border-line">
+              {about.facts.map((f) => (
+                <motion.div
+                  key={f.label}
+                  variants={reveal}
+                  className="grid gap-2 border-t border-line py-6 md:grid-cols-12 md:gap-8"
+                >
+                  <dt className="font-medium text-violet-soft md:col-span-4">{f.label}</dt>
+                  <dd className="text-muted-strong md:col-span-8">{f.text}</dd>
+                </motion.div>
+              ))}
+            </dl>
+            <motion.div variants={reveal} className="pt-10 text-center">
               <p className="font-medium text-fg">Focus areas</p>
               <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Focus areas">
                 {about.focus.map((f) => (
