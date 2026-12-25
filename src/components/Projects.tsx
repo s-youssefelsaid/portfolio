@@ -9,12 +9,11 @@ import { inView, reveal, stagger } from './motion';
 
 type Props = { onOpen: (slug: string, trigger: HTMLElement) => void };
 
-function ProjectSpread({ project, index, onOpen }: { project: Project; index: number } & Props) {
+function ProjectSpread({ project, onOpen }: { project: Project } & Props) {
   const ref = useRef<HTMLElement>(null);
   const onPointer = usePointerLight();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [22, -22]);
-  const flip = index % 2 === 1;
 
   return (
     <motion.article
@@ -40,10 +39,10 @@ function ProjectSpread({ project, index, onOpen }: { project: Project; index: nu
         {project.title}
       </motion.h3>
 
-      <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
         <motion.div
           variants={reveal}
-          className={`lg:col-span-7 ${flip ? 'lg:order-2 lg:col-start-6' : ''}`}
+          className="lg:col-span-7"
         >
           <button
             type="button"
@@ -64,8 +63,8 @@ function ProjectSpread({ project, index, onOpen }: { project: Project; index: nu
           </button>
         </motion.div>
 
-        <div className={`flex flex-col lg:col-span-5 ${flip ? 'lg:order-1 lg:col-start-1' : ''}`}>
-          <motion.p variants={reveal} className="max-w-[52ch] text-fg-muted">
+        <div className="flex flex-col lg:col-span-5">
+          <motion.p variants={reveal} className="text-muted-strong">
             {project.summary}
           </motion.p>
 
@@ -104,7 +103,7 @@ function ProjectSpread({ project, index, onOpen }: { project: Project; index: nu
 
 export function Projects({ onOpen }: Props) {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-[clamp(6rem,12vw,10rem)]">
+    <section id="projects" aria-labelledby="projects-title" className="section-pad relative">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[radial-gradient(50%_60%_at_80%_0%,rgba(88,28,135,0.3),transparent_70%)]"
         aria-hidden="true"
@@ -116,9 +115,9 @@ export function Projects({ onOpen }: Props) {
           title="Detecting what doesn’t belong."
           intro="Three systems built around intrusion and anomaly detection, from benchmark network traffic to live sensor data. Results are reported exactly as measured in each project."
         />
-        <div className="mt-16 space-y-24 lg:mt-24 lg:space-y-36">
-          {projects.map((p, i) => (
-            <ProjectSpread key={p.slug} project={p} index={i} onOpen={onOpen} />
+        <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
+          {projects.map((p) => (
+            <ProjectSpread key={p.slug} project={p} onOpen={onOpen} />
           ))}
         </div>
       </div>

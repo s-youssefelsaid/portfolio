@@ -10,7 +10,7 @@ export function Expertise() {
     <section
       id="expertise"
       aria-labelledby="expertise-title"
-      className="relative border-t border-line bg-ink-2/40 py-[clamp(6rem,12vw,10rem)]"
+      className="section-pad relative border-t border-line bg-ink-2/40"
     >
       <div className="page">
         <SectionHeader
@@ -20,13 +20,13 @@ export function Expertise() {
           intro="Grouped by how I use them, from data handling to model training and experiment tracking."
         />
 
-        <dl className="mt-14 lg:mt-20">
+        <dl className="measure mt-12 lg:mt-16">
           {skills.map((g) => (
             <motion.div
               key={g.name}
               {...inView}
               variants={stagger(0.03)}
-              className="grid gap-5 border-t border-line py-8 md:grid-cols-12 md:gap-8 lg:py-10"
+              className="grid gap-5 border-t border-line py-8 md:grid-cols-12 md:items-center md:gap-8"
             >
               <motion.dt variants={reveal} className="h-display text-[clamp(1.4rem,1.1rem+1vw,1.9rem)] md:col-span-4">
                 {g.name}
@@ -45,8 +45,8 @@ export function Expertise() {
         </dl>
 
         {/* Certifications */}
-        <div className="mt-20 lg:mt-28" role="region" aria-labelledby="cert-title">
-          <motion.h3 {...inView} variants={reveal} id="cert-title" className="section-mark !text-fg">
+        <div className="measure mt-16 lg:mt-20" role="region" aria-labelledby="cert-title">
+          <motion.h3 {...inView} variants={reveal} id="cert-title" className="h-display text-center text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] text-fg">
             Certifications
           </motion.h3>
           <motion.ul {...inView} variants={stagger(0.08)} className="mt-8 grid gap-4 sm:grid-cols-2">

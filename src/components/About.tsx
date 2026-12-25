@@ -5,28 +5,28 @@ import { inView, reveal, stagger } from './motion';
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-[clamp(6rem,12vw,10rem)]">
+    <section id="about" aria-labelledby="about-title" className="section-pad relative">
       <div className="page">
         <SectionHeader id="about-title" mark="About" title="Data, models, and the signal that matters." />
 
-        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-12 lg:mt-16">
           <motion.p
             {...inView}
             variants={reveal}
-            className="h-display text-lead !font-normal text-fg lg:col-span-5 lg:pr-6 lg:text-[clamp(1.5rem,1rem+1vw,2rem)] lg:leading-[1.3]"
+            className="h-display mx-auto max-w-[34ch] text-balance text-center text-[clamp(1.35rem,1rem+1.1vw,1.9rem)] !font-normal leading-[1.35] text-fg"
           >
             {about.lead}
           </motion.p>
 
-          <motion.div {...inView} variants={stagger(0.1)} className="space-y-6 text-fg-muted lg:col-span-6 lg:col-start-7">
+          <motion.div {...inView} variants={stagger(0.1)} className="text-muted-strong mx-auto mt-12 max-w-[66ch] space-y-6">
             {about.paragraphs.map((p) => (
-              <motion.p key={p.slice(0, 24)} variants={reveal} className="max-w-[62ch]">
+              <motion.p key={p.slice(0, 24)} variants={reveal}>
                 {p}
               </motion.p>
             ))}
-            <motion.div variants={reveal} className="pt-4">
-              <p className="text-[0.95rem] text-fg">Focus areas</p>
-              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Focus areas">
+            <motion.div variants={reveal} className="pt-6 text-center">
+              <p className="font-medium text-fg">Focus areas</p>
+              <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Focus areas">
                 {about.focus.map((f) => (
                   <li key={f} className="tag">
                     {f}
@@ -43,7 +43,7 @@ export function About() {
           variants={stagger(0.08)}
           aria-labelledby="education-title"
           role="region"
-          className="relative mt-24 overflow-hidden rounded-[1.75rem] border border-line bg-gradient-to-br from-ink-3/90 via-ink-2/80 to-ink lg:mt-32"
+          className="measure relative mt-20 overflow-hidden rounded-[1.75rem] border border-line bg-gradient-to-br from-ink-3/90 via-ink-2/80 to-ink lg:mt-24"
         >
           <div
             className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-violet-deep/40 blur-3xl"
@@ -51,7 +51,7 @@ export function About() {
           />
           <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-14">
             <div className="lg:col-span-7">
-              <motion.p variants={reveal} className="section-mark">
+              <motion.p variants={reveal} className="section-mark is-start">
                 Education
               </motion.p>
               <motion.h3

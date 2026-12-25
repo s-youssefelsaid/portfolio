@@ -48,18 +48,18 @@ export function Impact() {
           <motion.li
             key={m.label}
             variants={reveal}
-            className={`flex flex-col gap-4 py-10 sm:py-12 xl:px-8 ${
+            className={`flex flex-col items-center gap-4 py-10 text-center sm:py-12 xl:px-6 ${
               i > 0 ? 'border-t border-line sm:border-t-0' : ''
-            } ${i % 2 === 1 ? 'sm:border-l sm:pl-8' : 'sm:pr-8 xl:pr-8'} ${i >= 2 ? 'sm:border-t xl:border-t-0' : ''} ${
+            } ${i % 2 === 1 ? 'sm:border-l sm:px-6' : 'sm:px-6'} ${i >= 2 ? 'sm:border-t xl:border-t-0' : ''} ${
               i === 2 ? 'xl:border-l' : ''
-            } ${i === 0 ? 'xl:pl-0' : ''}`}
+            }`}
           >
             <p className="h-display tabular text-[clamp(2.75rem,2rem+2.6vw,4.25rem)] leading-none tracking-[-0.045em]">
               <CountUp metric={m} />
             </p>
             <div>
-              <p className="font-medium text-fg">{m.label}</p>
-              <p className="mt-2 max-w-[34ch] text-[0.95rem] leading-relaxed text-fg-muted">{m.context}</p>
+              <p className="text-[1.05rem] font-medium text-fg">{m.label}</p>
+              <p className="mx-auto mt-2 max-w-[30ch] text-[0.98rem] leading-relaxed text-fg-muted">{m.context}</p>
             </div>
           </motion.li>
         ))}

@@ -39,7 +39,7 @@ export function Contact() {
 
   const links = [
     { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, external: false },
-    { label: 'LinkedIn', value: 'youssef-hassan-97287a334', href: profile.linkedin, external: true },
+    { label: 'LinkedIn', value: 'Youssef Hassan', href: profile.linkedin, external: true },
     { label: 'GitHub', value: 's-youssefelsaid', href: profile.github, external: true },
   ];
 
@@ -56,22 +56,22 @@ export function Contact() {
       />
       <div className="pointer-light -z-10" aria-hidden="true" />
       <div className="page">
-        <motion.div {...inView} variants={stagger(0.1)}>
+        <motion.div {...inView} variants={stagger(0.1)} className="flex flex-col items-center text-center">
           <motion.p variants={reveal} className="section-mark">
             Contact
           </motion.p>
           <motion.h2
             id="contact-title"
             variants={reveal}
-            className="h-display mt-6 max-w-[12ch] text-[clamp(3rem,1.4rem+7vw,7.5rem)] leading-[0.98] tracking-[-0.045em]"
+            className="h-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,1.4rem+6vw,6.5rem)] leading-[1] tracking-[-0.045em]"
           >
             Let’s build something meaningful<span className="text-violet-electric">.</span>
           </motion.h2>
-          <motion.p variants={reveal} className="text-lead mt-8 max-w-[40ch] text-fg-muted">
+          <motion.p variants={reveal} className="text-lead text-muted-strong mx-auto mt-8 max-w-[40ch]">
             Open to opportunities in Data Science, Machine Learning, and Artificial Intelligence.
           </motion.p>
 
-          <motion.div variants={reveal} className="mt-12 flex flex-wrap items-center gap-3">
+          <motion.div variants={reveal} className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a href={`mailto:${profile.email}`} className="btn btn-primary">
               Email me
               <ArrowUpRight className="btn-icon h-4 w-4" aria-hidden="true" />
@@ -84,34 +84,34 @@ export function Contact() {
               )}
               {status === 'copied' ? 'Email copied' : 'Copy email'}
             </button>
-            <span id="copy-status" role="status" aria-live="polite" className="text-[0.95rem] text-fg-muted">
+            <span id="copy-status" role="status" aria-live="polite" className="block min-h-[1.5rem] w-full text-[0.95rem] text-fg-muted">
               {status === 'copied' && `${profile.email} copied to clipboard.`}
               {status === 'failed' && `Copy failed. The address is ${profile.email}.`}
             </span>
           </motion.div>
         </motion.div>
 
-        <motion.ul {...inView} variants={stagger(0.08)} className="mt-20 grid border-t border-line md:grid-cols-4">
+        <motion.ul {...inView} variants={stagger(0.08)} className="measure mt-16 grid border-t border-line text-center sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {links.map((l) => (
-            <motion.li key={l.label} variants={reveal} className="border-b border-line md:border-b-0 md:border-r md:last:border-r-0">
+            <motion.li key={l.label} variants={reveal} className="border-b border-line lg:border-b-0 lg:border-r">
               <a
                 href={l.href}
                 {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="group flex h-full flex-col gap-2 py-7 md:px-6 md:first:pl-0"
+                className="group flex h-full flex-col items-center gap-2 px-4 py-7"
               >
-                <span className="flex items-center justify-between text-[0.92rem] text-fg-muted">
+                <span className="flex items-center gap-2 text-[0.95rem] text-fg-muted">
                   {l.label}
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-soft"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="break-all text-fg transition-colors duration-300 group-hover:text-violet-soft">{l.value}</span>
+                <span className="text-fg transition-colors [overflow-wrap:anywhere] duration-300 group-hover:text-violet-soft">{l.value}</span>
               </a>
             </motion.li>
           ))}
-          <motion.li variants={reveal} className="flex flex-col gap-2 py-7 md:px-6">
-            <span className="text-[0.92rem] text-fg-muted">Location</span>
+          <motion.li variants={reveal} className="flex flex-col items-center gap-2 border-b border-line px-4 py-7 sm:border-b-0 lg:border-b-0">
+            <span className="text-[0.95rem] text-fg-muted">Location</span>
             <span className="text-fg">{profile.location}</span>
           </motion.li>
         </motion.ul>

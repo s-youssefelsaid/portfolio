@@ -115,15 +115,15 @@ export function CaseStudy({ project, onClose, onNavigate }: Props) {
             <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
               <div className="space-y-12 lg:col-span-7">
                 <section aria-labelledby="cs-overview">
-                  <h3 id="cs-overview" className="section-mark !text-fg">Overview</h3>
+                  <h3 id="cs-overview" className="section-mark is-start !text-fg">Overview</h3>
                   <p className="mt-4 max-w-[62ch] text-fg-muted">{project.overview}</p>
                 </section>
                 <section aria-labelledby="cs-problem">
-                  <h3 id="cs-problem" className="section-mark !text-fg">Problem</h3>
+                  <h3 id="cs-problem" className="section-mark is-start !text-fg">Problem</h3>
                   <p className="mt-4 max-w-[62ch] text-fg-muted">{project.problem}</p>
                 </section>
                 <section aria-labelledby="cs-approach">
-                  <h3 id="cs-approach" className="section-mark !text-fg">Technical approach</h3>
+                  <h3 id="cs-approach" className="section-mark is-start !text-fg">Technical approach</h3>
                   <ol className="mt-6 space-y-0 border-t border-line">
                     {project.approach.map((step, i) => (
                       <li key={step} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line py-4">
@@ -149,7 +149,7 @@ export function CaseStudy({ project, onClose, onNavigate }: Props) {
                   {project.note && <p className="mt-4 border-t border-line pt-4 text-[0.9rem] leading-relaxed text-fg-muted">{project.note}</p>}
                 </section>
                 <section aria-labelledby="cs-tech">
-                  <h3 id="cs-tech" className="section-mark !text-fg">Technologies</h3>
+                  <h3 id="cs-tech" className="section-mark is-start !text-fg">Technologies</h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {project.tech.map((t) => (
                       <li key={t} className="tag">{t}</li>
@@ -157,7 +157,7 @@ export function CaseStudy({ project, onClose, onNavigate }: Props) {
                   </ul>
                 </section>
                 <section aria-labelledby="cs-hl">
-                  <h3 id="cs-hl" className="section-mark !text-fg">Techniques</h3>
+                  <h3 id="cs-hl" className="section-mark is-start !text-fg">Techniques</h3>
                   <ul className="mt-4 space-y-2 text-fg-muted">
                     {project.highlights.map((h) => (
                       <li key={h}>{h}</li>

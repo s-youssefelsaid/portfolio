@@ -112,46 +112,41 @@ export function Hero() {
       />
       <div className="pointer-light -z-10" aria-hidden="true" />
 
-      <div className="page flex flex-1 flex-col">
+      <div className="page flex flex-1 flex-col items-center text-center">
         <motion.p
           initial="hidden"
           animate="show"
           custom={0.05}
           variants={fade}
-          className="flex items-center gap-3 text-[0.95rem] text-fg-muted"
+          className="flex items-center justify-center gap-3 text-[0.95rem] text-fg-muted sm:text-base"
         >
-          <span className="h-px w-8 bg-gradient-to-r from-violet-electric to-transparent" aria-hidden="true" />
+          <span className="hidden h-px w-8 bg-gradient-to-r from-transparent to-violet-electric sm:block" aria-hidden="true" />
           {profile.intro}
+          <span className="hidden h-px w-8 bg-gradient-to-r from-violet-electric to-transparent sm:block" aria-hidden="true" />
         </motion.p>
 
-        <h1 id="hero-title" className="h-display mt-6 text-[length:var(--fs-hero)] lg:mt-8" aria-label={`${profile.name}.`}>
+        <h1 id="hero-title" className="h-display mt-6 flex flex-wrap justify-center gap-x-[0.28em] text-[length:var(--fs-hero)] lg:mt-8" aria-label={`${profile.name}.`}>
           <span className="block overflow-hidden pb-[0.06em]" aria-hidden="true">
             <motion.span className="block" initial="hidden" animate="show" custom={0} variants={line}>
               Youssef
             </motion.span>
           </span>
-          <span className="block overflow-hidden pb-[0.08em] sm:pl-[0.9em] lg:pl-[1.6em]" aria-hidden="true">
+          <span className="block overflow-hidden pb-[0.08em]" aria-hidden="true">
             <motion.span className="block" initial="hidden" animate="show" custom={1} variants={line}>
               Hassan<span className="text-violet-electric">.</span>
             </motion.span>
           </span>
         </h1>
 
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-8">
-          <motion.div initial="hidden" animate="show" custom={0.3} variants={fade} className="lg:col-span-4">
-            <p className="h-display text-[length:var(--fs-h3)] text-fg">{profile.title}</p>
-            <p className="mt-5 inline-flex items-center gap-3 rounded-full border border-line bg-ink-2/70 py-2 pl-3 pr-4 text-[0.92rem] text-fg">
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-soft opacity-50 [animation-duration:2.4s]" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-soft" />
-              </span>
-              {profile.availability}
-            </p>
+        <div className="mt-6 flex flex-col items-center lg:mt-8">
+          <motion.div initial="hidden" animate="show" custom={0.3} variants={fade} className="flex flex-col items-center">
+            <p className="h-display text-[length:var(--fs-h3)] text-violet-soft">{profile.title}</p>
+
           </motion.div>
 
-          <motion.div initial="hidden" animate="show" custom={0.38} variants={fade} className="lg:col-span-6 lg:col-start-7">
-            <p className="text-lead max-w-[36ch] text-fg-muted">{profile.statement}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div initial="hidden" animate="show" custom={0.38} variants={fade} className="mt-6 flex flex-col items-center">
+            <p className="text-lead text-muted-strong mx-auto max-w-[40ch] text-balance">{profile.statement}</p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <a href="#projects" className="btn btn-primary">
                 Explore My Work
               </a>
@@ -160,10 +155,17 @@ export function Hero() {
                 <ArrowUpRight className="btn-icon h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+            <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-ink-2/70 py-2 pl-3 pr-4 text-left text-[0.84rem] text-fg sm:gap-3 sm:text-[0.92rem]">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-soft opacity-50 [animation-duration:2.4s]" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-soft" />
+              </span>
+              {profile.availability}
+            </p>
           </motion.div>
         </div>
 
-        <motion.div className="mt-auto pt-14" style={{ y: traceY }}>
+        <motion.div className="mt-auto w-full pt-12" style={{ y: traceY }}>
           <SignalTrace />
         </motion.div>
 
@@ -172,7 +174,7 @@ export function Hero() {
           animate="show"
           custom={0.6}
           variants={fade}
-          className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line py-6 text-[0.95rem] text-fg-muted"
+          className="flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line py-6 text-[0.95rem] text-fg-muted"
         >
           <div className="flex gap-7">
             <a className="link-line" href={profile.github} target="_blank" rel="noopener noreferrer">
