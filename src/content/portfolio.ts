@@ -192,9 +192,9 @@ export type Project = {
   highlights: string[];
   note?: string;
   github: string;
-  visual: 'soc' | 'nids' | 'iot';
+  visual: 'soc' | 'nids' | 'iot' | 'app';
   /** Optional image (e.g. the IoT poster) placed in /public/projects/. Replaces the diagram when set. */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { src: string; alt: string; width: number; height: number; caption?: string };
 };
 
 export const projects: Project[] = [
@@ -291,6 +291,44 @@ export const projects: Project[] = [
     // To show the project poster instead of the diagram, add the file to
     // public/projects/ and uncomment (set the real pixel size):
     // image: { src: '/projects/iot-poster.webp', alt: 'IoT Anomaly Detection System project poster', width: 1600, height: 2263 },
+  },
+  {
+    slug: 'fittrack-pro',
+    number: '04',
+    title: 'FitTrack Pro: Smart Health & Fitness Tracker',
+    shortTitle: 'FitTrack Pro',
+    category: 'Software Engineering / Full-Stack Web',
+    summary:
+      'A Flask web app that brings workouts, nutrition and weight into one timeline, built on a layered architecture with 183 automated tests and a Docker build checked in CI.',
+    overview:
+      'Built with Ali Elwakeel for CSAI 203, Introduction to Software Engineering, at Zewail City. Members log routines, meals, water and weight, compare them over the same period, and open any day to see the meals and exercises behind the numbers. A Smart Coach suggests next steps and explains each one.',
+    problem:
+      'Workouts, meals and weight are usually tracked in separate places, which hides how they relate. The app also had to keep every member’s data isolated while still letting members share routines with each other.',
+    approach: [
+      'Flask application factory with separate development, testing and production configurations.',
+      'Layered design: Blueprint controllers, a service layer for validation, sharing rules and analytics, and SQLAlchemy repositories with ownership checks and transactions.',
+      'Jinja views with responsive CSS and locally bundled Chart.js for monthly trends.',
+      'Smart Coach applies four rules to logged activity; every suggestion explains itself and can be dismissed for 14 days.',
+      'Calorie-burn estimates use activity intensity, duration and the latest weight; reports flag workouts without enough data for an estimate.',
+      'GitHub Actions runs the tests with an 80% coverage gate, builds the Docker image and verifies a demo login, and checks twelve pages at three widths in Chrome, Firefox and Edge.',
+    ],
+    tech: ['Python', 'Flask', 'SQLAlchemy', 'Jinja', 'Chart.js', 'pytest', 'Docker', 'GitHub Actions'],
+    results: [
+      { figure: '183', label: 'Automated tests passing' },
+      { figure: '93%', label: 'Coverage, controllers and repositories' },
+      { figure: '3', label: 'Browsers in the responsive checks' },
+    ],
+    highlights: ['Account isolation and routine sharing', 'Personal records and workout streaks', 'Hydration tracking', 'CSV export of workouts, meals, water and weight'],
+    note: 'Test count and coverage were measured by running the suite on the main branch in December 2026. Coverage applies to controllers and repositories, the scope of the CI gate.',
+    github: 'https://github.com/s-youssefelsaid/FitTrack-Pro--',
+    visual: 'app',
+    image: {
+      src: '/projects/fittrack-dashboard.webp',
+      alt: 'FitTrack Pro dashboard showing the daily summary, Smart Coach suggestions and goal progress for a demo account',
+      width: 1707,
+      height: 1062,
+      caption: 'Dashboard of the running app with its seeded demo account',
+    },
   },
 ];
 

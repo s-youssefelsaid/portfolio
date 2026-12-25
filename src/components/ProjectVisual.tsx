@@ -242,7 +242,7 @@ export function ProjectVisual({ project, className = '', uid = 'v' }: { project:
         height={project.image.height}
         loading="lazy"
         decoding="async"
-        className={`h-full w-full object-contain ${className}`}
+        className={`h-full w-full ${project.visual === 'app' ? 'object-cover object-left-top' : 'object-contain'} ${className}`}
       />
     );
   }

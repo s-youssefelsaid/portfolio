@@ -111,6 +111,7 @@ export function CaseStudy({ project, onClose, onNavigate }: Props) {
                 <ProjectVisual project={project} uid={`case-${project.slug}`} />
               </div>
             </div>
+            {project.image?.caption && <p className="mt-3 text-[0.92rem] text-fg-muted">{project.image.caption}</p>}
 
             <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
               <div className="space-y-12 lg:col-span-7">

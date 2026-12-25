@@ -51,8 +51,12 @@ function ProjectSpread({ project, onOpen }: { project: Project } & Props) {
             className="lit is-live-hover group/visual relative block w-full overflow-hidden rounded-[1.5rem] text-left"
             aria-label={`Explore project: ${project.title}`}
           >
-            <motion.div style={{ y }} className="will-change-transform">
-              <div className="aspect-[16/11] scale-[1.05] transition-transform duration-[1.2s] ease-out group-hover/visual:scale-[1.08]">
+            <motion.div style={project.image ? undefined : { y }} className="will-change-transform">
+              <div
+                className={`aspect-[16/11] transition-transform duration-[1.2s] ease-out ${
+                  project.image ? 'group-hover/visual:scale-[1.02]' : 'scale-[1.05] group-hover/visual:scale-[1.08]'
+                }`}
+              >
                 <ProjectVisual project={project} uid={`card-${project.slug}`} />
               </div>
             </motion.div>
@@ -112,8 +116,8 @@ export function Projects({ onOpen }: Props) {
         <SectionHeader
           id="projects-title"
           mark="Selected projects"
-          title="Detecting what doesn’t belong."
-          intro="Three systems built around intrusion and anomaly detection, from benchmark network traffic to live sensor data. Results are reported exactly as measured in each project."
+          title="Built, tested and measured."
+          intro="Three detection systems, from benchmark network traffic to live sensor data, and a full-stack web application with automated tests and CI. Results are reported exactly as measured in each project."
         />
         <div className="mt-14 space-y-20 lg:mt-20 lg:space-y-28">
           {projects.map((p) => (
