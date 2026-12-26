@@ -18,8 +18,8 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --nav-h: 4.25rem;
 
-  --fs-hero: clamp(3.4rem, 1.2rem + 9.4vw, 8rem);
-  --fs-h2: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
+  --fs-hero: clamp(3.75rem, 1.4rem + 10vw, 8.5rem);
+  --fs-h2: clamp(2.6rem, 1.5rem + 3.8vw, 4.25rem);
   --fs-h3: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
   --fs-lead: clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem);
   --fs-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
@@ -34,10 +34,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-family: 'Geist Variable', system-ui, sans-serif;
   font-size: var(--fs-body);
   line-height: 1.65;
-  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -45,16 +45,17 @@ body {
 }
 ::selection { background: rgba(147, 51, 234, 0.55); color: #fff; }
 
-.font-display { font-family: 'Space Grotesk Variable', system-ui, sans-serif; }
-.font-mono { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-feature-settings: 'zero'; }
+.font-display { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-synthesis: none; }
+.font-mono { font-family: 'Geist Mono Variable', ui-monospace, monospace; }
 
 .page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
 
 .h-display {
-  font-family: 'Space Grotesk Variable', system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
 }
 .h-section { font-size: var(--fs-h2); }
 .text-lead { font-size: var(--fs-lead); line-height: 1.38; letter-spacing: -0.012em; }
@@ -168,7 +169,7 @@ body {
 .skip-link:focus { top: 1rem; }
 
 /* SVG diagrams */
-.diagram text { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; }
+.diagram text { font-family: 'Geist Mono Variable', ui-monospace, monospace; }
 .diagram .flow { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; animation-play-state: paused; opacity: 0; transition: opacity 0.5s var(--ease); }
 .is-live .diagram .flow,
 .is-live-hover:hover .diagram .flow,

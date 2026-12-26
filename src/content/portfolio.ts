@@ -9,7 +9,7 @@ export const profile = {
   intro: 'Data Science · Machine Learning · Artificial Intelligence',
   statement:
     'Building intelligent systems that transform complex data into meaningful insights, reliable predictions, and real-world solutions.',
-  availability: 'Open to Remote Internship Opportunities',
+  availability: 'Open to Internship Opportunities',
   email: 'yuossefhassan89@gmail.com',
   location: 'Alexandria, Egypt',
   linkedin: 'https://www.linkedin.com/in/youssef-hassan-97287a334',
@@ -91,7 +91,7 @@ export const about = {
     },
     {
       label: 'Looking for',
-      text: 'A remote internship in Data Science, Machine Learning or AI Engineering, working on production problems alongside experienced engineers.',
+      text: 'An internship in Data Science, Machine Learning or AI Engineering, on-site or remote, working on production problems alongside experienced engineers.',
     },
   ],
   focus: [

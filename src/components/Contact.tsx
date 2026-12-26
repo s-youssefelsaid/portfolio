@@ -63,7 +63,7 @@ export function Contact() {
           <motion.h2
             id="contact-title"
             variants={reveal}
-            className="h-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,1.4rem+6vw,6.5rem)] leading-[1] tracking-[-0.045em]"
+            className="h-display mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(2.75rem,1.4rem+6vw,6.5rem)] leading-[1] tracking-[-0.015em]"
           >
             Let’s build something meaningful<span className="text-violet-electric">.</span>
           </motion.h2>

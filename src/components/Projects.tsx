@@ -24,7 +24,7 @@ function ProjectSpread({ project, onOpen }: { project: Project } & Props) {
       className="group/project relative border-t border-line pt-10 lg:pt-14"
     >
       <motion.div variants={reveal} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <span className="font-display text-[clamp(3rem,2rem+3vw,5rem)] font-medium leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgba(192,132,252,0.55)]" aria-hidden="true">
+        <span className="font-display text-[clamp(3rem,2rem+3vw,5rem)] font-medium leading-none tracking-[-0.015em] text-transparent [-webkit-text-stroke:1px_rgba(192,132,252,0.55)]" aria-hidden="true">
           {project.number}
         </span>
         <span className="text-[0.95rem] text-fg-muted">{project.category}</span>

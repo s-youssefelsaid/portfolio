@@ -66,7 +66,7 @@ export function Nav() {
       <nav aria-label="Primary" className="page relative flex h-[var(--nav-h)] items-center justify-between gap-6">
         <a href="#home" className="group flex items-center gap-3 rounded-lg" aria-label="Youssef Hassan, back to top">
           <Monogram className="h-9 w-9 transition-transform duration-500 ease-out group-hover:-rotate-3" />
-          <span className="hidden font-display text-[1.02rem] font-medium tracking-[-0.01em] sm:inline">
+          <span className="hidden font-display text-[1.3rem] leading-none sm:inline">
             Youssef Hassan
           </span>
         </a>
@@ -161,7 +161,7 @@ export function Nav() {
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
                     aria-current={active === item.id ? 'true' : undefined}
-                    className={`flex items-center justify-between py-5 font-display text-[2rem] font-medium tracking-[-0.03em] ${
+                    className={`flex items-center justify-between py-5 font-display text-[2rem] font-medium tracking-[-0.015em] ${
                       active === item.id ? 'text-fg' : 'text-fg-muted'
                     }`}
                   >

@@ -142,7 +142,7 @@ export function CaseStudy({ project, onClose, onNavigate }: Props) {
                   <dl className="mt-4 divide-y divide-line">
                     {project.results.map((r) => (
                       <div key={r.label} className="py-4">
-                        <dd className="h-display text-[2rem] leading-none tracking-[-0.03em] tabular">{r.figure}</dd>
+                        <dd className="h-display text-[2rem] leading-none tracking-[-0.015em] tabular">{r.figure}</dd>
                         <dt className="mt-2 text-[0.95rem] text-fg-muted">{r.label}</dt>
                       </div>
                     ))}

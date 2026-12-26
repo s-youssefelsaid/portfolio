@@ -12,7 +12,7 @@ function siteMeta(siteUrl: string): Plugin {
     name: 'site-meta',
     transformIndexHtml(html, ctx) {
       const preload = Object.keys(ctx.bundle ?? {})
-        .filter((f) => /(space-grotesk|inter)-latin-wght-normal-.*\.woff2$/.test(f))
+        .filter((f) => /(instrument-serif-latin-400-normal|geist-latin-wght-normal)-.*\.woff2$/.test(f))
         .map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`)
         .join('\n    ');
       const absolute = origin

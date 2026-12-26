@@ -54,7 +54,7 @@ export function Impact() {
               i === 2 ? 'xl:border-l' : ''
             }`}
           >
-            <p className="h-display tabular text-[clamp(2.75rem,2rem+2.6vw,4.25rem)] leading-none tracking-[-0.045em]">
+            <p className="h-display tabular text-[clamp(2.75rem,2rem+2.6vw,4.25rem)] leading-none tracking-[-0.015em]">
               <CountUp metric={m} />
             </p>
             <div>
